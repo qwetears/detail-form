@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DETAIL FORM — студия автомобильного детейлинга в Москве</title>
+<meta name="description" content="Полировка кузова, химчистка салона, керамика 9H и антигравийная плёнка. Детейлинг с гарантией по договору и фотоотчётом каждого этапа.">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c10'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23f6b73c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#0a0c10; --bg2:#0d1015; --card:#12151b; --card2:#171b22;
+  --line:#222935; --line2:#313a49;
+  --text:#eef1f5; --mut:#9aa4b2; --dim:#68727f;
+  --acc:#f6b73c; --acc2:#ff8a3d; --ink:#171106;
+  --grad:linear-gradient(120deg,#f6b73c,#ff8a3d);
+  --r:18px; --head:72px; --sbw:0px;
+  --disp:'Unbounded','Manrope',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 520px at 88% -6%,rgba(246,183,60,.09),transparent 62%),
+  radial-gradient(760px 540px at -12% 34%,rgba(72,124,255,.07),transparent 60%),
+  radial-gradient(700px 480px at 55% 118%,rgba(255,138,61,.05),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:1500;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+body.lock{overflow:hidden;padding-right:var(--sbw)}
+::selection{background:var(--acc);color:var(--ink)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section[id]{scroll-margin-top:calc(var(--head) + 22px)}
+.skip{position:fixed;top:-60px;left:16px;z-index:2000;background:var(--acc);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;transition:top .2s}
+.skip:focus{top:12px}
+/* ---------- header ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--grad);z-index:1600}
+.header{position:fixed;top:0;left:0;right:0;z-index:900;height:var(--head);display:flex;align-items:center;
+  padding-right:var(--sbw);transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.header.scrolled{background:rgba(10,12,16,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.header .wrap{width:100%;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:11px;font:600 17px var(--disp);letter-spacing:.06em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{color:var(--acc);font-weight:600}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:9px 13px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--mut);transition:color .2s,background .2s}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav a.active{color:var(--acc)}
+.header .btn{flex:none}
+.menu-btn{display:none;flex-direction:column;gap:5px;padding:10px;margin-left:auto}
+.menu-btn span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .25s,opacity .25s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;
+  padding:12px 24px;border-radius:13px;font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;
+  transition:transform .2s,box-shadow .25s,background .2s,border-color .2s}
+.btn .ic{width:16px;height:16px;transition:transform .25s}
+.btn:hover .ic{transform:translate(2px,-2px)}
+.btn-acc{background:var(--grad);color:var(--ink);box-shadow:0 6px 22px rgba(246,183,60,.22)}
+.btn-acc:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(246,183,60,.32)}
+.btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--acc);transform:translateY(-2px)}
+.btn-sm{min-height:42px;padding:9px 18px;font-size:14px;border-radius:11px}
+.btn.loading .btn-label,.btn.loading .ic{opacity:0}
+.btn.loading::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;
+  border:2.5px solid rgba(23,17,6,.25);border-top-color:var(--ink);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.linklike{color:var(--mut);font-weight:600;font-size:14.5px;padding:2px 0;transition:color .2s;text-align:left}
+.linklike:hover{color:var(--acc)}
+/* ---------- sections ---------- */
+.section{padding:104px 0}
+.sec-head{max-width:720px;margin-bottom:52px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h1,h2{font-family:var(--disp);font-weight:600;line-height:1.16;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,40px)}
+.lead{color:var(--mut);margin-top:16px;font-size:17px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ---------- hero ---------- */
+.hero{padding:calc(var(--head) + 64px) 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,56px);margin:18px 0 20px}
+.hero .lead{max-width:520px;font-size:17.5px}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid var(--line);
+  border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);background:rgba(255,255,255,.02)}
+.hero-tag i{width:7px;height:7px;border-radius:50%;background:#39d98a;box-shadow:0 0 10px #39d98a;animation:pulse 2.2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:16px;font-size:13.5px;color:var(--dim)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.stat b{display:block;font:600 clamp(21px,2.3vw,30px) var(--disp);color:var(--text)}
+.stat b em{font-style:normal;color:var(--acc)}
+.stat span{font-size:12.5px;color:var(--dim);line-height:1.4;display:block;margin-top:5px}
+.hero-visual{position:relative;background:linear-gradient(180deg,#10141b,#0b0e13);border:1px solid var(--line);
+  border-radius:26px;padding:26px 18px 12px;overflow:hidden}
+.hero-visual::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;
+  background:radial-gradient(closest-side,rgba(246,183,60,.13),transparent);pointer-events:none}
+.hero-visual svg{width:100%;height:auto;position:relative}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;
+  background:rgba(13,16,21,.85);backdrop-filter:blur(8px);border:1px solid var(--line2);
+  font-size:12.5px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.4);animation:float 5.5s ease-in-out infinite}
+.chip i{width:8px;height:8px;border-radius:3px;background:var(--grad);flex:none}
+.chip small{display:block;font-weight:500;color:var(--dim);font-size:11px}
+.chip-1{top:26px;right:22px}
+.chip-2{top:44%;left:16px;animation-delay:-1.8s}
+.chip-3{bottom:22px;right:26px;animation-delay:-3.4s}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* ---------- marquee ---------- */
+.marquee{margin-top:56px;border-block:1px solid var(--line);padding:15px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.mq-group{display:flex;gap:44px;padding-right:44px;flex:none}
+.mq-group span{font:600 13px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.mq-group span::after{content:"✦";color:var(--acc);margin-left:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- benefits ---------- */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:64px}
+.benefit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .25s,transform .25s}
+.benefit:hover{border-color:var(--line2);transform:translateY(-3px)}
+.benefit .b-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(246,183,60,.1);color:var(--acc);margin-bottom:14px}
+.benefit .b-ic svg{width:21px;height:21px}
+.benefit h3{font-size:15.5px;font-weight:800;margin-bottom:6px}
+.benefit p{font-size:13.5px;color:var(--mut);line-height:1.55}
+/* ---------- services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:26px;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .25s}
+.svc:hover{border-color:var(--line2);transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.svc:hover::before{opacity:1}
+.svc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.svc-ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(246,183,60,.09);
+  border:1px solid rgba(246,183,60,.22);color:var(--acc)}
+.svc-ic svg{width:25px;height:25px}
+.svc-num{font:600 13px var(--disp);color:var(--dim);letter-spacing:.1em}
+.svc h3{font-size:18.5px;font-weight:800;margin-bottom:9px}
+.svc>p{font-size:14px;color:var(--mut);margin-bottom:16px}
+.svc ul{list-style:none;margin-bottom:22px;display:grid;gap:8px}
+.svc li{display:flex;gap:9px;font-size:13.5px;color:var(--mut);line-height:1.5}
+.svc li .ic{width:15px;height:15px;color:var(--acc);flex:none;margin-top:3px}
+.svc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:18px;border-top:1px solid var(--line)}
+.price b{display:block;font:600 19px var(--disp)}
+.price span{font-size:12px;color:var(--dim)}
+.demo-note{margin-top:22px;font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.demo-note::before{content:"*";color:var(--acc);font-weight:800}
+/* ---------- before / after ---------- */
+.ba{--pos:50%;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line2);
+  aspect-ratio:16/8.2;touch-action:none;cursor:ew-resize;user-select:none;background:#0b0e13}
+.ba:focus-within{outline:2px solid var(--acc);outline-offset:3px}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);
+  box-shadow:0 0 18px rgba(0,0,0,.6);pointer-events:none}
+.ba-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
+  background:var(--grad);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:16px;
+  box-shadow:0 8px 26px rgba(0,0,0,.5);letter-spacing:1px}
+.ba-label{position:absolute;top:18px;padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;background:rgba(10,12,16,.75);backdrop-filter:blur(6px);
+  border:1px solid var(--line2);pointer-events:none}
+.ba-label.l{left:18px;color:var(--mut)}
+.ba-label.r{right:18px;color:var(--acc)}
+.ba-hint{text-align:center;margin-top:16px;font-size:13.5px;color:var(--dim)}
+/* ---------- packages ---------- */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pkg{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:30px 28px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pkg:hover{transform:translateY(-4px);border-color:var(--line2)}
+.pkg.hot{background:linear-gradient(180deg,#181a1f,#12151b);border-color:rgba(246,183,60,.55);
+  box-shadow:0 20px 54px rgba(246,183,60,.1)}
+.pkg.hot:hover{box-shadow:0 26px 60px rgba(246,183,60,.16)}
+.pkg-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:var(--ink);
+  font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 15px;border-radius:999px;white-space:nowrap}
+.pkg-name{font:600 15px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.pkg-sub{font-size:13.5px;color:var(--dim);margin:8px 0 20px}
+.pkg-price{font:600 32px var(--disp);margin-bottom:4px}
+.pkg-time{font-size:13px;color:var(--dim);margin-bottom:22px}
+.pkg ul{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+.pkg li{display:flex;gap:10px;font-size:14px;color:var(--mut);line-height:1.5}
+.pkg li .ic{width:16px;height:16px;flex:none;margin-top:3px;color:var(--acc)}
+.pkg li.off{color:var(--dim);opacity:.65}
+.pkg li.off .ic{color:var(--dim)}
+.pkg .btn{margin-top:auto;width:100%}
+/* ---------- works ---------- */
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;
+  padding:0;text-align:left;cursor:zoom-in;background:#0c0f14;transition:border-color .25s,transform .25s}
+.work:hover{border-color:var(--line2);transform:translateY(-3px)}
+.work--wide{grid-column:span 2;aspect-ratio:auto}
+.work svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.work:hover svg{transform:scale(1.045)}
+.work-meta{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 15px;display:flex;align-items:flex-end;
+  justify-content:space-between;gap:10px;background:linear-gradient(180deg,transparent,rgba(7,9,12,.88))}
+.work-meta b{font-size:15px;font-weight:800;display:block}
+.work-meta small{font-size:12px;color:var(--mut)}
+.work-tag{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);
+  border:1px solid rgba(246,183,60,.4);padding:5px 10px;border-radius:999px;background:rgba(10,12,16,.55)}
+.work-zoom{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(10,12,16,.65);border:1px solid var(--line2);color:var(--text);opacity:0;transform:translateY(-6px);transition:.25s}
+.work:hover .work-zoom,.work:focus-visible .work-zoom{opacity:1;transform:none}
+.work-zoom .ic{width:15px;height:15px}
+/* ---------- process ---------- */
+.process{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:26px;counter-reset:step}
+.step{position:relative;padding-top:6px}
+.step:not(:last-child)::after{content:"";position:absolute;top:27px;left:62px;right:-20px;height:2px;
+  background:linear-gradient(90deg,rgba(246,183,60,.45),rgba(246,183,60,.06))}
+.step-num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--disp);
+  color:var(--acc);border:1.5px solid rgba(246,183,60,.5);background:rgba(246,183,60,.07);margin-bottom:18px;position:relative;z-index:1}
+.step h3{font-size:15.5px;font-weight:800;margin-bottom:8px}
+.step p{font-size:13.5px;color:var(--mut);line-height:1.6}
+.step-time{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+/* ---------- quotes ---------- */
+.quotes-shell{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:46px 56px 38px;overflow:hidden}
+.quotes-shell::before{content:"“";position:absolute;top:-28px;left:26px;font:600 170px var(--disp);color:rgba(246,183,60,.12);pointer-events:none}
+.q-viewport{overflow:hidden}
+.q-track{display:flex;transition:transform .55s cubic-bezier(.2,.7,.2,1);touch-action:pan-y}
+.quote{flex:0 0 100%;min-width:0;padding:4px 2px}
+.quote blockquote{font-size:clamp(16px,1.9vw,20px);line-height:1.7;font-weight:500;max-width:860px}
+.quote-foot{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+.q-ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--disp);
+  color:var(--ink);background:var(--grad);flex:none}
+.quote-foot b{display:block;font-size:15px}
+.quote-foot small{color:var(--dim);font-size:13px}
+.q-stars{display:flex;gap:3px;margin-left:auto}
+.q-stars .ic{width:16px;height:16px;color:var(--acc)}
+.q-stars .off{color:var(--line2)}
+.q-tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);
+  border:1px solid rgba(246,183,60,.35);border-radius:999px;padding:5px 11px}
+.q-ctrl{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.q-arrow{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;transition:.2s;color:var(--mut)}
+.q-arrow:hover{border-color:var(--acc);color:var(--acc)}
+.q-arrow .ic{width:17px;height:17px}
+.q-dots{display:flex;gap:8px;margin:0 auto}
+.qdot{width:8px;height:8px;border-radius:999px;background:var(--line2);transition:.3s;padding:0}
+.qdot.active{width:26px;background:var(--grad)}
+/* ---------- FAQ ---------- */
+.faq{max-width:820px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;overflow:hidden;transition:border-color .25s}
+.faq-item.open{border-color:rgba(246,183,60,.4)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;
+  padding:20px 24px;font-weight:700;font-size:16px}
+.faq-q::after{content:"+";font:400 26px/1 var(--body);color:var(--acc);transition:transform .3s;flex:none}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.7,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden;min-height:0}
+.faq-a p{padding:0 24px 22px;color:var(--mut);font-size:14.5px;line-height:1.7}
+/* ---------- contacts ---------- */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.contact-cta h2{font-size:clamp(26px,3.6vw,42px)}
+.contact-cta .btn{margin-top:28px}
+.contact-cta .hero-note{margin-top:14px}
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.c-row{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}
+.c-row:first-child{padding-top:0}
+.c-row:last-of-type{border-bottom:0}
+.c-ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:rgba(246,183,60,.09);color:var(--acc)}
+.c-ic svg{width:20px;height:20px}
+.c-row small{display:block;font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.c-row b{font-size:15.5px;font-weight:700}
+.c-row a:hover{color:var(--acc)}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.soc{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1px solid var(--line2);border-radius:999px;
+  font-size:13.5px;font-weight:700;color:var(--mut);transition:.2s}
+.soc:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+.soc .ic{width:13px;height:13px}
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:56px 0 130px;background:rgba(9,11,15,.6)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.foot-brand p{color:var(--dim);font-size:13.5px;margin-top:14px;max-width:300px}
+.foot-col h4{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.foot-col ul{list-style:none;display:grid;gap:10px}
+.foot-col a{color:var(--mut);font-size:14.5px;font-weight:600}
+.foot-col a:hover{color:var(--acc)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.demo-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:999px;
+  padding:6px 13px;font-size:12px;font-weight:700;color:var(--mut)}
+.demo-badge i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+/* ---------- floating ---------- */
+#toTop{position:fixed;right:22px;bottom:24px;z-index:800;width:46px;height:46px;border-radius:13px;
+  background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--mut);
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{color:var(--acc);border-color:var(--acc)}
+#toTop .ic{width:18px;height:18px;transform:rotate(-45deg)}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:800;display:none;grid-template-columns:auto 1fr;gap:10px;
+  padding:10px;border-radius:18px;background:rgba(13,16,21,.9);backdrop-filter:blur(14px);border:1px solid var(--line2);
+  transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.mbar.show{transform:none}
+.mbar .btn{width:100%}
+.mbar-tel{width:48px;height:48px;border-radius:13px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--acc)}
+.mbar-tel svg{width:20px;height:20px}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(6,8,11,.72);backdrop-filter:blur(10px)}
+.modal.open{display:flex}
+.modal-card{position:relative;width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow:auto;
+  background:linear-gradient(180deg,#151920,#10131a);border:1px solid var(--line2);border-radius:24px;
+  padding:36px;animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.modal-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:11px;border:1px solid var(--line2);
+  display:grid;place-items:center;color:var(--mut);transition:.2s;z-index:2}
+.modal-x:hover{color:var(--text);border-color:var(--acc)}
+.modal-x .ic{width:15px;height:15px}
+.modal h3{font:600 22px var(--disp);margin-bottom:10px;padding-right:36px}
+.modal-sub{color:var(--mut);font-size:14.5px;margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:7px}
+.field label em{color:var(--acc);font-style:normal}
+.field input,.field select,.field textarea{width:100%;background:#0c0f14;border:1px solid var(--line2);
+  border-radius:12px;padding:13px 15px;color:var(--text);transition:border-color .2s,box-shadow .2s}
+.field textarea{resize:vertical;min-height:74px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(246,183,60,.14)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa4b2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+.field .err{display:block;font-size:12.5px;color:#ff7a6b;margin-top:6px;min-height:0}
+.field.invalid input,.field.invalid select{border-color:#ff7a6b}
+.field-check{display:flex;gap:11px;align-items:flex-start;margin:4px 0 20px}
+.field-check input{width:19px;height:19px;margin-top:2px;accent-color:var(--acc);flex:none}
+.field-check label{font-size:13px;color:var(--mut);margin:0;font-weight:500}
+.field-check .err{margin-top:4px}
+.form-note{font-size:12.5px;color:var(--dim);margin-top:14px;text-align:center}
+#fSubmit{width:100%}
+.ok-view{text-align:center;padding:12px 0 4px}
+.ok-check{width:84px;height:84px;margin:0 auto 22px}
+.ok-check circle{stroke:var(--acc);stroke-width:2.5;fill:rgba(246,183,60,.08);stroke-dasharray:260;stroke-dashoffset:260;animation:draw .7s ease forwards}
+.ok-check path{stroke:var(--acc);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .45s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok-view h3{padding:0}
+.ok-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 24px}
+.ok-meta span{border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--mut)}
+.ok-meta b{color:var(--acc)}
+/* ---------- lightbox ---------- */
+.lb-card{max-width:960px;padding:22px}
+.lb-stage{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:60dvh;background:#0b0e13}
+.lb-stage svg{width:100%;height:100%}
+.lb-foot{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.lb-foot b{font-size:17px}
+.lb-foot small{display:block;color:var(--mut);font-size:13px}
+.lb-count{margin-left:auto;font:600 13px var(--disp);color:var(--dim);letter-spacing:.12em}
+.lb-nav{display:flex;gap:10px}
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-visual{max-width:640px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .benefits{grid-template-columns:repeat(2,1fr)}
+  .process{grid-template-columns:repeat(2,1fr);gap:30px}
+  .step:not(:last-child)::after{display:none}
+  .pkg-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .pkg.hot{order:-1}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .section{padding:76px 0}
+  .menu-btn{display:flex}
+  .nav{position:fixed;top:calc(var(--head) + 8px);left:14px;right:14px;margin:0;flex-direction:column;gap:2px;
+    background:rgba(15,18,24,.97);backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:18px;
+    padding:14px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.28s;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav a{padding:13px 15px;font-size:16px}
+  .header .btn{display:none}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .work{aspect-ratio:4/3}
+  .work--wide{grid-column:span 2}
+  .quotes-shell{padding:34px 26px 28px}
+  .q-stars{margin-left:0;width:100%}
+  .mbar{display:grid}
+  #toTop{bottom:92px}
+  .chip-2{display:none}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .hero{padding-top:calc(var(--head) + 36px)}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:20px}
+  .svc-grid,.works-grid,.process,.benefits{grid-template-columns:1fr}
+  .work--wide{grid-column:auto}
+  .ba{aspect-ratio:4/3.1}
+  .modal-card{padding:26px 20px}
+  .foot-grid{grid-template-columns:1fr}
+  .chip-3{display:none}
+  .lb-stage{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#services">К содержанию</a>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- SVG-спрайт -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.8-4.6 4.4 1.2 6.2-5.7-3.1-5.7 3.1 1.2-6.2L2.9 9.4l6.3-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.9-3.4 8-7 9.8-3.6-1.8-7-4.9-7-9.8V5.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 7l1.5-2.5h4L15.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3.4" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5L5 18a2.4 2.4 0 0 0 2.1 3.5h9.8A2.4 2.4 0 0 0 19 18l-5.5-9.5v-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ШАПКА -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="DETAIL FORM — на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12151b"/><path d="M16 5l9 11-9 11-9-11z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6b73c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs></svg>
+      DETAIL<b>FORM</b>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#packages">Пакеты</a>
+      <a href="#works">Работы</a>
+      <a href="#process">Процесс</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="btn btn-acc btn-sm" data-service=""><span class="btn-label">Записаться</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-tag reveal"><i></i>Студия автомобильной эстетики · Москва</span>
+          <h1 class="reveal" style="--d:.06s">Детейлинг, который видно <span class="grad-text">с&nbsp;первого взгляда.</span></h1>
+          <p class="lead reveal" style="--d:.12s">Полировка, глубокая химчистка и защитные покрытия. Возвращаем автомобилю состояние «как из шоурума» — и закрепляем результат гарантией по договору.</p>
+          <div class="hero-cta reveal" style="--d:.18s">
+            <button class="btn btn-acc" data-service=""><span class="btn-label">Записаться на осмотр</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-ghost" href="#works"><span class="btn-label">Смотреть работы</span><svg class="ic" style="transform:rotate(135deg)" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="hero-note reveal" style="--d:.22s">Осмотр и консультация — бесплатно · Фотоотчёт каждого этапа</p>
+          <div class="hero-stats reveal" id="stats" style="--d:.26s">
+            <div class="stat"><b><span data-count="7">0</span> <em>лет</em></b><span>в детейлинге премиум-сегмента</span></div>
+            <div class="stat"><b><span data-count="1200" data-suffix="+">0</span></b><span>автомобилей обрели вторую молодость</span></div>
+            <div class="stat"><b><span data-count="4.9" data-decimals="1">0</span> <em>★</em></b><span>средняя оценка клиентов</span></div>
+            <div class="stat"><b><span data-count="24">0</span> <em>мес</em></b><span>гарантии на защитные покрытия</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal" style="--d:.15s" aria-hidden="true">
+          <svg viewBox="0 0 960 360">
+            <defs>
+              <linearGradient id="h-paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b3a4e"/><stop offset=".45" stop-color="#121b26"/><stop offset="1" stop-color="#05070b"/></linearGradient>
+              <linearGradient id="h-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3d4f63"/><stop offset="1" stop-color="#0d141d"/></linearGradient>
+              <linearGradient id="h-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7ecf2"/><stop offset=".5" stop-color="#8b95a3"/><stop offset="1" stop-color="#3c4450"/></linearGradient>
+              <linearGradient id="h-beam" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="h-fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c0f15" stop-opacity="0"/><stop offset="1" stop-color="#0c0f15"/></linearGradient>
+              <filter id="h-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+            </defs>
+            <rect x="120" y="-20" width="150" height="330" fill="url(#h-beam)" opacity=".07" transform="skewX(-18)"/>
+            <rect x="560" y="-20" width="220" height="330" fill="url(#h-beam)" opacity=".1" transform="skewX(-18)"/>
+            <ellipse cx="480" cy="292" rx="360" ry="22" fill="#f6b73c" opacity=".22" filter="url(#h-blur)"/>
+            <line x1="30" y1="286" x2="930" y2="286" stroke="#1e2530" stroke-width="2"/>
+            <g id="h-car">
+              <path d="M80 252 C66 236 68 212 90 198 C98 176 124 166 168 160 C224 152 258 150 284 146 C318 104 368 84 440 80 C486 78 520 84 552 96 C596 112 622 128 648 138 C706 146 762 152 816 162 C862 170 896 184 906 206 C912 222 908 240 894 250 L776 254 A56 56 0 0 0 664 254 L306 254 A56 56 0 0 0 194 254 L100 254 C88 254 82 253 80 252 Z" fill="url(#h-paint)" stroke="#3a4656" stroke-width="1.5"/>
+              <path d="M306 140 C336 104 376 88 440 85 C488 83 518 90 550 101 C584 114 606 126 626 136 C560 143 480 145 420 145 C380 145 340 143 306 140 Z" fill="url(#h-glass)"/>
+              <path d="M470 84 L465 144" stroke="#0b0f15" stroke-width="7"/>
+              <path d="M468 146 C470 182 466 216 458 250" stroke="#060a0f" stroke-width="2.5" opacity=".7" fill="none"/>
+              <rect x="492" y="166" width="42" height="6" rx="3" fill="#4a5566"/>
+              <path d="M624 132 l20 -11 10 7 -15 10 z" fill="#1a2330"/>
+              <path d="M828 168 C856 172 880 182 894 198 L860 196 C846 186 836 176 828 168 Z" fill="#f2f7ff" opacity=".9"/>
+              <path d="M828 168 C856 172 880 182 894 198" stroke="#f6b73c" stroke-width="2" fill="none" opacity=".8"/>
+              <path d="M84 200 C96 190 112 184 128 182 L124 196 C110 198 96 200 84 200 Z" fill="#ff5a4e" opacity=".85"/>
+              <path d="M842 226 L900 224 L896 244 L840 246 Z" fill="#05080c"/>
+              <rect x="306" y="242" width="358" height="9" rx="4" fill="#05080c"/>
+              <path d="M170 160 C300 150 560 128 648 138 C560 150 300 168 170 160 Z" fill="#ffffff" opacity=".08"/>
+              <path d="M300 120 C360 92 470 84 545 98 C470 96 370 104 300 120 Z" fill="#ffffff" opacity=".14"/>
+              <g>
+                <circle cx="250" cy="258" r="46" fill="#0c0f13" stroke="#262d38" stroke-width="5"/>
+                <circle cx="250" cy="258" r="27" fill="url(#h-rim)"/>
+                <g fill="#232a34"><rect x="246" y="233" width="8" height="25" rx="3"/><rect x="246" y="233" width="8" height="25" rx="3" transform="rotate(72 250 258)"/><rect x="246" y="233" width="8" height="25" rx="3" transform="rotate(144 250 258)"/><rect x="246" y="233" width="8" height="25" rx="3" transform="rotate(216 250 258)"/><rect x="246" y="233" width="8" height="25" rx="3" transform="rotate(288 250 258)"/></g>
+                <circle cx="250" cy="258" r="7" fill="#f6b73c"/>
+              </g>
+              <g>
+                <circle cx="720" cy="258" r="46" fill="#0c0f13" stroke="#262d38" stroke-width="5"/>
+                <circle cx="720" cy="258" r="27" fill="url(#h-rim)"/>
+                <g fill="#232a34"><rect x="716" y="233" width="8" height="25" rx="3"/><rect x="716" y="233" width="8" height="25" rx="3" transform="rotate(72 720 258)"/><rect x="716" y="233" width="8" height="25" rx="3" transform="rotate(144 720 258)"/><rect x="716" y="233" width="8" height="25" rx="3" transform="rotate(216 720 258)"/><rect x="716" y="233" width="8" height="25" rx="3" transform="rotate(288 720 258)"/></g>
+                <circle cx="720" cy="258" r="7" fill="#f6b73c"/>
+              </g>
+            </g>
+            <use href="#h-car" transform="translate(0,572) scale(1,-1)" opacity=".13"/>
+            <rect x="0" y="286" width="960" height="74" fill="url(#h-fade)"/>
+          </svg>
+          <div class="chip chip-1"><i></i><span>Керамика 9H<small>защита до 24 месяцев</small></span></div>
+          <div class="chip chip-2"><i></i><span>Гидрофоб 110°<small>вода скатывается сама</small></span></div>
+          <div class="chip chip-3"><i></i><span>Глубина цвета +38%<small>по замерам глоссметром</small></span></div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="mq-group"><span>Полировка кузова</span><span>Керамика 9H</span><span>Химчистка салона</span><span>PPF-плёнка</span><span>Антидождь</span><span>Озонация</span><span>Детейлинг дисков</span><span>Реставрация кожи</span></div>
+          <div class="mq-group"><span>Полировка кузова</span><span>Керамика 9H</span><span>Химчистка салона</span><span>PPF-плёнка</span><span>Антидождь</span><span>Озонация</span><span>Детейлинг дисков</span><span>Реставрация кожи</span></div>
+        </div>
+      </div>
+      <div class="benefits">
+        <div class="benefit reveal"><div class="b-ic"><svg aria-hidden="true"><use href="#i-lab"/></svg></div><h3>Премиальные материалы</h3><p>Сертифицированная химия и плёнки ведущих брендов. Регламенты нанесения — строго по техкартам.</p></div>
+        <div class="benefit reveal" style="--d:.07s"><div class="b-ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Гарантия по договору</h3><p>До 24 месяцев на защитные покрытия. Смета фиксируется после осмотра и не меняется.</p></div>
+        <div class="benefit reveal" style="--d:.14s"><div class="b-ic"><svg aria-hidden="true"><use href="#i-cam"/></svg></div><h3>Фотоотчёт этапов</h3><p>Видите, что происходит с автомобилем: присылаем фото каждого этапа в мессенджер.</p></div>
+        <div class="benefit reveal" style="--d:.21s"><div class="b-ic"><svg aria-hidden="true"><use href="#i-spark"/></svg></div><h3>Чистая студия</h3><p>Свет 6500K для контроля блика, фильтрация воздуха и антистатика в зоне покрытий.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Услуги · Точный подход к каждому материалу</span>
+        <h2>Уход, в котором важна каждая деталь.</h2>
+        <p class="lead">От глубины цвета кузова до чистоты салона — выберите то, что нужно вашему автомобилю.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <div class="svc-top"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><ellipse cx="12" cy="12" rx="10" ry="3.8"/><path d="M18.5 4.5l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z" fill="currentColor" stroke="none"/></svg></div><span class="svc-num">01</span></div>
+          <h3>Полировка кузова</h3>
+          <p>Убираем голограммы, риски и помутнение лака. Возвращаем глубину цвета и зеркальный блеск.</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Абразивная или защитная полировка</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Контроль толщины ЛКП толщиномером</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Финиш-воск перед выдачей</li>
+          </ul>
+          <div class="svc-foot"><div class="price"><b>от 9 000 ₽</b><span>1–2 дня</span></div><button class="btn btn-ghost btn-sm" data-service="polish"><span class="btn-label">Выбрать</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+        <article class="svc reveal" style="--d:.07s">
+          <div class="svc-top"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V12"/><path d="M5.5 12a1.8 1.8 0 0 1 1.8 1.8V16h9.4v-2.2a1.8 1.8 0 0 1 3.6 0V18a2 2 0 0 1-2 2H5.7a2 2 0 0 1-2-2v-4.2A1.8 1.8 0 0 1 5.5 12z"/></svg></div><span class="svc-num">02</span></div>
+          <h3>Химчистка салона</h3>
+          <p>Глубокая очистка каждого сантиметра: от потолка до багажника, с уважением к материалам.</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Торнадор и экстрактор, без «замачивания»</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Отдельные составы: кожа, алькантара, пластик</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Нейтрализация запахов, озонация</li>
+          </ul>
+          <div class="svc-foot"><div class="price"><b>от 7 000 ₽</b><span>6–10 часов</span></div><button class="btn btn-ghost btn-sm" data-service="dryclean"><span class="btn-label">Выбрать</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+        <article class="svc reveal" style="--d:.14s">
+          <div class="svc-top"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 3.9 6 6.9 6 10a6 6 0 0 1-12 0c0-3.1 2.8-6.1 6-10z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 2.4 2.7"/></svg></div><span class="svc-num">03</span></div>
+          <h3>Керамическое покрытие</h3>
+          <p>Твёрдый защитный слой 9H: гидрофобный эффект, глубокий блеск и стойкость к реагентам.</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Подготовка ЛКП перед нанесением</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Керамика на кузов, стёкла и диски</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Полимеризация в чистой зоне — 12 часов</li>
+          </ul>
+          <div class="svc-foot"><div class="price"><b>от 12 000 ₽</b><span>2–3 дня</span></div><button class="btn btn-ghost btn-sm" data-service="ceramic"><span class="btn-label">Выбрать</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+        <article class="svc reveal">
+          <div class="svc-top"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.9-3.4 8-7 9.8-3.6-1.8-7-4.9-7-9.8V5.8z"/><path d="M12 3v17.8" stroke-dasharray="2.5 3"/></svg></div><span class="svc-num">04</span></div>
+          <h3>Антигравийная плёнка</h3>
+          <p>Полиуретан, который принимает удары гравия на себя. Невидимая броня для кузова.</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Выкройка по деталям вашего авто</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Зоны риска или полный кузов</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Самовосстановление мелких царапин</li>
+          </ul>
+          <div class="svc-foot"><div class="price"><b>от 45 000 ₽</b><span>2–4 дня</span></div><button class="btn btn-ghost btn-sm" data-service="ppf"><span class="btn-label">Выбрать</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+        <article class="svc reveal" style="--d:.07s">
+          <div class="svc-top"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h6v3h3l3 3v4h-2.5l-1.5 2h-6l-2-2H4v-5h3z"/><path d="M10 4h4M13 4v3"/></svg></div><span class="svc-num">05</span></div>
+          <h3>Подкапотное пространство</h3>
+          <p>Деликатная очистка двигателя и подкапотных узлов с последующей консервацией.</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Защита электроники и генератора</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Диэлектрические составы</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Консервация пластика и резины</li>
+          </ul>
+          <div class="svc-foot"><div class="price"><b>от 4 000 ₽</b><span>3–4 часа</span></div><button class="btn btn-ghost btn-sm" data-service="engine"><span class="btn-label">Выбрать</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+        <article class="svc reveal" style="--d:.14s">
+          <div class="svc-top"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c4-2.5 8-2.5 11 0v6c-3 2.5-7 2.5-11 0z"/><path d="M18.5 9.5h2.5M18.5 12h3M18.5 14.5h2.5"/></svg></div><span class="svc-num">06</span></div>
+          <h3>Свет и стёкла</h3>
+          <p>Полировка фар с бронированием плёнкой и «антидождь» на все стёкла автомобиля.</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Восстановление прозрачности фар</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>UV-защита полиуретановой плёнкой</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Антидождь: эффект до 6 месяцев</li>
+          </ul>
+          <div class="svc-foot"><div class="price"><b>от 3 500 ₽</b><span>2–4 часа</span></div><button class="btn btn-ghost btn-sm" data-service="lights"><span class="btn-label">Выбрать</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </article>
+      </div>
+      <p class="demo-note reveal">Цены демонстрационные, как и весь сайт: это портфолио-проект студии.</p>
+    </div>
+  </section>
+
+  <!-- ДО / ПОСЛЕ -->
+  <section class="section" id="result" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Результат</span>
+        <h2>Разницу видно. Буквально.</h2>
+        <p class="lead">Потяните ползунок: слева — ЛКП до полировки, справа — после двух шагов абразива и финишной пасты.</p>
+      </div>
+      <div class="ba reveal" id="ba">
+        <svg viewBox="0 0 800 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="ba-after" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d3350"/><stop offset=".5" stop-color="#0a1524"/><stop offset="1" stop-color="#04070c"/></linearGradient>
+            <linearGradient id="ba-band" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#cfe4ff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="800" height="410" fill="url(#ba-after)"/>
+          <rect x="240" y="-60" width="130" height="560" fill="url(#ba-band)" transform="skewX(-22)"/>
+          <rect x="430" y="-60" width="46" height="560" fill="url(#ba-band)" opacity=".7" transform="skewX(-22)"/>
+          <path d="M0 330 C220 300 560 300 800 336 L800 410 L0 410 Z" fill="#f6b73c" opacity=".07"/>
+          <g fill="#fff"><path d="M600 96l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".9"/><path d="M180 250l2.2 6.6 6.6 2.2-6.6 2.2-2.2 6.6-2.2-6.6-6.6-2.2 6.6-2.2z" opacity=".7"/><path d="M690 286l1.8 5.4 5.4 1.8-5.4 1.8-1.8 5.4-1.8-5.4-5.4-1.8 5.4-1.8z" opacity=".6"/></g>
+        </svg>
+        <svg class="ba-before" viewBox="0 0 800 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="ba-bef" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a4149"/><stop offset=".55" stop-color="#23282f"/><stop offset="1" stop-color="#14181d"/></linearGradient>
+            <filter id="ba-noise"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0"/><feComposite operator="over" in2="SourceGraphic"/></filter>
+          </defs>
+          <rect width="800" height="410" fill="url(#ba-bef)"/>
+          <rect width="800" height="410" fill="url(#ba-bef)" filter="url(#ba-noise)" opacity=".8"/>
+          <g fill="none" stroke="#fff" opacity=".14">
+            <circle cx="210" cy="150" r="42" stroke-width=".8"/><circle cx="210" cy="150" r="30" stroke-width=".7"/><circle cx="210" cy="150" r="55" stroke-width=".6"/>
+            <circle cx="520" cy="230" r="48" stroke-width=".8"/><circle cx="520" cy="230" r="34" stroke-width=".6"/><circle cx="520" cy="230" r="63" stroke-width=".5"/>
+            <circle cx="660" cy="110" r="30" stroke-width=".7"/><circle cx="660" cy="110" r="20" stroke-width=".6"/>
+            <path d="M60 300l120 -26M300 90l90 22M420 330l150 -20M560 60l110 30M120 60l80 40" stroke-width=".9"/>
+          </g>
+          <g fill="#c9cfd6" opacity=".2"><circle cx="120" cy="220" r="2"/><circle cx="340" cy="180" r="1.6"/><circle cx="470" cy="90" r="2.2"/><circle cx="620" cy="300" r="1.8"/><circle cx="720" cy="200" r="2.4"/><circle cx="260" cy="320" r="2"/></g>
+        </svg>
+        <span class="ba-label l">До</span>
+        <span class="ba-label r">После</span>
+        <div class="ba-handle"><div class="ba-grip">⟷</div></div>
+        <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Ползунок сравнения: до и после полировки">
+      </div>
+      <p class="ba-hint">Иллюстрация принципа: голограммы и матовость уходят, остаются глубина цвета и чистый блик.</p>
+    </div>
+  </section>
+
+  <!-- ПАКЕТЫ -->
+  <section class="section" id="packages" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Пакеты</span>
+        <h2>Готовые решения — выгоднее, чем по отдельности.</h2>
+        <p class="lead">Собрали популярные комбинации услуг в пакеты с фиксированной ценой и сроком.</p>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg reveal">
+          <span class="pkg-name">Essential</span>
+          <p class="pkg-sub">Ухоженный вид каждый день</p>
+          <div class="pkg-price">14 900 ₽</div>
+          <p class="pkg-time">1 день · седаны и кроссоверы</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Ручная детейлинг-мойка</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Деконтаминация: битум, металлические вкрапления</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Защитный воск — до 2 месяцев</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Очистка дисков, чернение резины</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Экспресс-уборка салона</li>
+            <li class="off"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Полировка и керамика</li>
+            <li class="off"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Полная химчистка салона</li>
+          </ul>
+          <button class="btn btn-ghost" data-service="pkg-essential"><span class="btn-label">Выбрать Essential</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </article>
+        <article class="pkg hot reveal" style="--d:.08s">
+          <span class="pkg-badge">Выбор клиентов</span>
+          <span class="pkg-name">Signature</span>
+          <p class="pkg-sub">Блеск и защита на год</p>
+          <div class="pkg-price">29 900 ₽</div>
+          <p class="pkg-time">2 дня · седаны и кроссоверы</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Всё из пакета Essential</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Одношаговая полировка кузова</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Керамика, 1 слой — 12 месяцев</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Химчистка сидений и ковролина</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Антидождь на лобовое стекло</li>
+            <li class="off"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Полная химчистка + озонация</li>
+            <li class="off"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Подкапотное пространство</li>
+          </ul>
+          <button class="btn btn-acc" data-service="pkg-signature"><span class="btn-label">Выбрать Signature</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </article>
+        <article class="pkg reveal" style="--d:.16s">
+          <span class="pkg-name">Ultimate</span>
+          <p class="pkg-sub">Максимальная защита и глубина</p>
+          <div class="pkg-price">59 900 ₽</div>
+          <p class="pkg-time">3–4 дня · седаны и кроссоверы</p>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Всё из пакета Signature</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Двухшаговая полировка кузова</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Керамика, 3 слоя — 24 месяца</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Полная химчистка салона + озонация</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Детейлинг подкапотного пространства</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Плёнка на кромки дверей и зоны погрузки</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Гарантия 24 месяца по договору</li>
+          </ul>
+          <button class="btn btn-ghost" data-service="pkg-ultimate"><span class="btn-label">Выбрать Ultimate</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+      <p class="demo-note reveal">Для внедорожников и представительского класса — коэффициент ×1,2. Точная смета после осмотра.</p>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <section class="section" id="works" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Галерея</span>
+        <h2>Эстетика в деталях.</h2>
+        <p class="lead">Нажмите на кадр, чтобы рассмотреть детали. Листайте стрелками ← → на клавиатуре.</p>
+      </div>
+      <div class="works-grid">
+        <button class="work work--wide reveal" data-title="Глубина цвета" data-tag="Кузов" data-desc="Купе · двухшаговая полировка + керамика 3 слоя">
+          <svg viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1-bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#131a24"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+              <linearGradient id="g1-paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#31527a"/><stop offset=".5" stop-color="#12233a"/><stop offset="1" stop-color="#050a12"/></linearGradient>
+              <linearGradient id="g1-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7ecf2"/><stop offset="1" stop-color="#4a5361"/></linearGradient>
+            </defs>
+            <rect width="960" height="420" fill="url(#g1-bg)"/>
+            <rect x="520" y="-40" width="200" height="500" fill="#fff" opacity=".05" transform="skewX(-18)"/>
+            <ellipse cx="480" cy="342" rx="380" ry="20" fill="#4d84ff" opacity=".14"/>
+            <g transform="translate(0,52)">
+              <path d="M80 252 C66 236 68 212 90 198 C98 176 124 166 168 160 C224 152 258 150 284 146 C318 104 368 84 440 80 C486 78 520 84 552 96 C596 112 622 128 648 138 C706 146 762 152 816 162 C862 170 896 184 906 206 C912 222 908 240 894 250 L776 254 A56 56 0 0 0 664 254 L306 254 A56 56 0 0 0 194 254 L100 254 C88 254 82 253 80 252 Z" fill="url(#g1-paint)" stroke="#41608a" stroke-width="1.5"/>
+              <path d="M306 140 C336 104 376 88 440 85 C488 83 518 90 550 101 C584 114 606 126 626 136 C560 143 480 145 420 145 C380 145 340 143 306 140 Z" fill="#0c1420"/>
+              <path d="M300 120 C360 92 470 84 545 98 C470 96 370 104 300 120 Z" fill="#fff" opacity=".2"/>
+              <path d="M170 160 C300 150 560 128 648 138 C560 150 300 168 170 160 Z" fill="#fff" opacity=".1"/>
+              <path d="M828 168 C856 172 880 182 894 198 L860 196 C846 186 836 176 828 168 Z" fill="#eef4ff"/>
+              <circle cx="250" cy="258" r="46" fill="#0b0e12" stroke="#2a3340" stroke-width="5"/><circle cx="250" cy="258" r="25" fill="url(#g1-rim)"/><circle cx="250" cy="258" r="7" fill="#12161c"/>
+              <circle cx="720" cy="258" r="46" fill="#0b0e12" stroke="#2a3340" stroke-width="5"/><circle cx="720" cy="258" r="25" fill="url(#g1-rim)"/><circle cx="720" cy="258" r="7" fill="#12161c"/>
+            </g>
+          </svg>
+          <span class="work-zoom"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="work-meta"><span><b>Глубина цвета</b><small>Купе · полировка + керамика</small></span><span class="work-tag">Кузов</span></span>
+        </button>
+        <button class="work reveal" style="--d:.06s" data-title="Гидрофоб 110°" data-tag="Защита" data-desc="Керамика 9H · вода собирается в шар и скатывается сама">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14283f"/><stop offset="1" stop-color="#05090f"/></linearGradient>
+              <radialGradient id="g2-drop" cx=".35" cy=".3" r=".9"><stop stop-color="#dff0ff" stop-opacity=".95"/><stop offset=".35" stop-color="#7fb4e6" stop-opacity=".5"/><stop offset="1" stop-color="#2a4a6e" stop-opacity=".25"/></radialGradient>
+            </defs>
+            <rect width="800" height="600" fill="url(#g2-bg)"/>
+            <rect x="300" y="-80" width="150" height="800" fill="#fff" opacity=".06" transform="skewX(-20)"/>
+            <g>
+              <circle cx="200" cy="180" r="46" fill="url(#g2-drop)"/><ellipse cx="186" cy="164" rx="12" ry="8" fill="#fff" opacity=".85"/>
+              <circle cx="420" cy="300" r="64" fill="url(#g2-drop)"/><ellipse cx="400" cy="278" rx="16" ry="10" fill="#fff" opacity=".85"/>
+              <circle cx="620" cy="170" r="34" fill="url(#g2-drop)"/><ellipse cx="610" cy="158" rx="9" ry="6" fill="#fff" opacity=".8"/>
+              <circle cx="600" cy="440" r="52" fill="url(#g2-drop)"/><ellipse cx="584" cy="422" rx="13" ry="9" fill="#fff" opacity=".85"/>
+              <circle cx="160" cy="420" r="26" fill="url(#g2-drop)"/><ellipse cx="152" cy="410" rx="7" ry="5" fill="#fff" opacity=".8"/>
+              <circle cx="330" cy="480" r="18" fill="url(#g2-drop)"/><circle cx="700" cy="320" r="15" fill="url(#g2-drop)"/><circle cx="500" cy="120" r="13" fill="url(#g2-drop)"/><circle cx="280" cy="280" r="11" fill="url(#g2-drop)"/><circle cx="720" cy="520" r="20" fill="url(#g2-drop)"/>
+              <path d="M420 364 C424 400 416 430 420 470" stroke="#9cc6ee" stroke-width="7" stroke-linecap="round" opacity=".35" fill="none"/>
+              <circle cx="420" cy="486" r="14" fill="url(#g2-drop)"/>
+            </g>
+          </svg>
+          <span class="work-zoom"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="work-meta"><span><b>Гидрофоб 110°</b><small>Керамика 9H · тест водой</small></span><span class="work-tag">Защита</span></span>
+        </button>
+        <button class="work reveal" data-title="Тёплый салон" data-tag="Салон" data-desc="Кожа наппа · деликатная очистка и консервация">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g3-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a543a"/><stop offset=".6" stop-color="#4a3222"/><stop offset="1" stop-color="#2a1c12"/></linearGradient>
+              <pattern id="g3-quilt" width="110" height="110" patternUnits="userSpaceOnUse">
+                <path d="M0 55 L55 0 L110 55 L55 110 Z" fill="none" stroke="#1c120a" stroke-width="3" opacity=".55"/>
+                <path d="M0 55 L55 0 L110 55 L55 110 Z" fill="none" stroke="#f3d9b8" stroke-width="1.2" stroke-dasharray="4 6" opacity=".5"/>
+                <circle cx="55" cy="0" r="5" fill="#241710"/><circle cx="55" cy="110" r="5" fill="#241710"/><circle cx="0" cy="55" r="5" fill="#241710"/><circle cx="110" cy="55" r="5" fill="#241710"/>
+              </pattern>
+              <radialGradient id="g3-vig" cx=".5" cy=".42" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+            </defs>
+            <rect width="800" height="600" fill="url(#g3-bg)"/>
+            <rect width="800" height="600" fill="url(#g3-quilt)"/>
+            <path d="M0 470 C240 430 560 430 800 470" stroke="#1c120a" stroke-width="6" fill="none" opacity=".6"/>
+            <path d="M0 478 C240 438 560 438 800 478" stroke="#f3d9b8" stroke-width="1.6" stroke-dasharray="5 7" fill="none" opacity=".5"/>
+            <rect width="800" height="600" fill="url(#g3-vig)"/>
+            <rect x="120" y="-60" width="120" height="760" fill="#ffe9c9" opacity=".07" transform="skewX(-18)"/>
+          </svg>
+          <span class="work-zoom"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="work-meta"><span><b>Тёплый салон</b><small>Кожа наппа · очистка и уход</small></span><span class="work-tag">Салон</span></span>
+        </button>
+        <button class="work reveal" style="--d:.06s" data-title="Ясный взгляд" data-tag="Свет" data-desc="Реставрация фар · полировка + бронирование плёнкой">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g4-bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#10151d"/><stop offset="1" stop-color="#05070b"/></linearGradient>
+              <radialGradient id="g4-lens" cx=".4" cy=".45" r=".75"><stop stop-color="#eaf6ff"/><stop offset=".35" stop-color="#8fd0ff"/><stop offset="1" stop-color="#1a3a5c"/></radialGradient>
+              <linearGradient id="g4-beam" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bfe4ff" stop-opacity=".5"/><stop offset="1" stop-color="#bfe4ff" stop-opacity="0"/></linearGradient>
+              <filter id="g4-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+            </defs>
+            <rect width="800" height="600" fill="url(#g4-bg)"/>
+            <path d="M470 210 L800 120 L800 480 L470 390 Z" fill="url(#g4-beam)" opacity=".5"/>
+            <path d="M120 300 C220 210 380 190 500 240 C560 265 560 335 500 360 C380 410 220 390 120 300 Z" fill="#0b1119" stroke="#2c3644" stroke-width="3"/>
+            <circle cx="330" cy="300" r="72" fill="url(#g4-lens)"/>
+            <circle cx="330" cy="300" r="72" fill="none" stroke="#dfeeff" stroke-width="3" opacity=".7"/>
+            <circle cx="330" cy="300" r="30" fill="#f4fbff" filter="url(#g4-glow)"/>
+            <path d="M150 292 C240 236 360 222 470 258" stroke="#f6b73c" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#g4-glow)"/>
+            <path d="M150 292 C240 236 360 222 470 258" stroke="#ffd98c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M170 330 C260 372 380 380 480 344" stroke="#9fc8e8" stroke-width="2" fill="none" opacity=".5"/>
+          </svg>
+          <span class="work-zoom"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="work-meta"><span><b>Ясный взгляд</b><small>Фары · полировка + плёнка</small></span><span class="work-tag">Свет</span></span>
+        </button>
+        <button class="work reveal" style="--d:.12s" data-title="Точность в спицах" data-tag="Детали" data-desc="Диски и суппорты · очистка, керамика, стойкость к колодочной пыли">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g5-bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171d26"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+              <linearGradient id="g5-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef2f7"/><stop offset=".5" stop-color="#98a2b0"/><stop offset="1" stop-color="#39414d"/></linearGradient>
+              <linearGradient id="g5-fender" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c3c52"/><stop offset="1" stop-color="#0b121c"/></linearGradient>
+            </defs>
+            <rect width="800" height="600" fill="url(#g5-bg)"/>
+            <path d="M0 0 L800 0 L800 130 C620 60 320 70 140 170 C90 198 40 240 0 300 Z" fill="url(#g5-fender)"/>
+            <path d="M0 300 C40 240 90 198 140 170 C320 70 620 60 800 130" stroke="#4b6284" stroke-width="3" fill="none" opacity=".6"/>
+            <circle cx="400" cy="360" r="215" fill="#0b0e12" stroke="#242b35" stroke-width="14"/>
+            <circle cx="400" cy="360" r="150" fill="#161b22"/>
+            <circle cx="400" cy="360" r="150" fill="none" stroke="#2e3742" stroke-width="3"/>
+            <path d="M540 300 a150 150 0 0 1 8 96 l-42 -12 a108 108 0 0 0 -6 -66 z" fill="#f6b73c"/>
+            <g fill="url(#g5-rim)">
+              <rect x="388" y="212" width="24" height="130" rx="10"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(36 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(72 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(108 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(144 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(180 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(216 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(252 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(288 400 360)"/>
+              <rect x="388" y="212" width="24" height="130" rx="10" transform="rotate(324 400 360)"/>
+            </g>
+            <circle cx="400" cy="360" r="150" fill="none" stroke="url(#g5-rim)" stroke-width="16"/>
+            <circle cx="400" cy="360" r="34" fill="#12161c" stroke="#3a434f" stroke-width="4"/>
+            <circle cx="400" cy="360" r="12" fill="#f6b73c"/>
+          </svg>
+          <span class="work-zoom"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="work-meta"><span><b>Точность в спицах</b><small>Диски · керамика от пыли</small></span><span class="work-tag">Детали</span></span>
+        </button>
+        <button class="work work--wide reveal" data-title="Свет на поверхности" data-tag="Кузов" data-desc="Студийный контроль блика после полировки · лампа 6500K">
+          <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g6-bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0d1118"/><stop offset="1" stop-color="#04060a"/></linearGradient>
+              <linearGradient id="g6-r1" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8f2ff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="g6-r2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f6b73c" stop-opacity="0"/><stop offset=".5" stop-color="#f6b73c" stop-opacity=".7"/><stop offset="1" stop-color="#f6b73c" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="1200" height="460" fill="url(#g6-bg)"/>
+            <path d="M-40 340 C260 180 620 420 1240 200" stroke="url(#g6-r1)" stroke-width="34" fill="none" stroke-linecap="round" opacity=".8"/>
+            <path d="M-40 380 C260 220 620 460 1240 240" stroke="url(#g6-r2)" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+            <path d="M-40 300 C260 140 620 380 1240 160" stroke="url(#g6-r1)" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/>
+            <g fill="#fff"><path d="M880 130l3.4 10 10 3.4-10 3.4-3.4 10-3.4-10-10-3.4 10-3.4z"/><path d="M300 110l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z" opacity=".8"/><path d="M1060 330l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".7"/></g>
+          </svg>
+          <span class="work-zoom"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="work-meta"><span><b>Свет на поверхности</b><small>Контроль блика · лампа 6500K</small></span><span class="work-tag">Кузов</span></span>
+        </button>
+      </div>
+      <p class="demo-note reveal">Визуальные материалы — стилизованные иллюстрации для демонстрации концепции.</p>
+    </div>
+  </section>
+
+  <!-- ПРОЦЕСС -->
+  <section class="section" id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Процесс · От первого разговора до финальной детали</span>
+        <h2>Продуманный процесс. Предсказуемый результат.</h2>
+      </div>
+      <ol class="process">
+        <li class="step reveal"><div class="step-num">01</div><h3>Заявка и консультация</h3><p>Обсуждаем задачу, бюджет и сроки. Отвечаем в течение 15 минут в рабочее время.</p><span class="step-time">15 минут</span></li>
+        <li class="step reveal" style="--d:.07s"><div class="step-num">02</div><h3>Осмотр и смета</h3><p>Оцениваем ЛКП толщиномером и состояние салона. Фиксируем смету — она не меняется.</p><span class="step-time">30–40 минут</span></li>
+        <li class="step reveal" style="--d:.14s"><div class="step-num">03</div><h3>Подготовка</h3><p>Деконтаминация, мойка, защита уязвимых элементов. Автомобиль заезжает в чистую зону.</p><span class="step-time">2–3 часа</span></li>
+        <li class="step reveal" style="--d:.21s"><div class="step-num">04</div><h3>Выполнение работ</h3><p>Полировка, химчистка, покрытия — по регламенту материалов, с фотоотчётом этапов.</p><span class="step-time">1–4 дня</span></li>
+        <li class="step reveal" style="--d:.28s"><div class="step-num">05</div><h3>Контроль и выдача</h3><p>Проверяем результат под студийным светом вместе с вами. Гарантия и памятка по уходу.</p><span class="step-time">30 минут</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="section" id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Отзывы</span>
+        <h2>Нам доверяют автомобили. И их владельцы.</h2>
+      </div>
+      <div class="quotes-shell reveal" id="quotes">
+        <div class="q-viewport">
+          <div class="q-track" id="quotesTrack">
+            <figure class="quote">
+              <blockquote>«Забирал машину вечером — под светом студии не нашёл ни одной голограммы. Через месяц моеюсь без химии: вода до сих пор скатывается шариками. Это магия, которая называется керамикой».</blockquote>
+              <figcaption class="quote-foot">
+                <span class="q-ava">А</span>
+                <span><b>Алексей</b><small>BMW M5 F90</small></span>
+                <span class="q-tag">Полировка + керамика</span>
+                <span class="q-stars" aria-label="Оценка 5 из 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+              </figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>«Салон с двумя детьми и собакой — думала, чудес не бывает. Убрали всё, даже запахи. Отдельное спасибо за фотоотчёт: было видно каждый этап, а не просто “приезжайте, готово”».</blockquote>
+              <figcaption class="quote-foot">
+                <span class="q-ava">М</span>
+                <span><b>Мария</b><small>Mercedes-Benz GLE</small></span>
+                <span class="q-tag">Химчистка салона</span>
+                <span class="q-stars" aria-label="Оценка 5 из 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+              </figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>«Боялся клеить плёнку на тёмный кузов — стыков не видно вообще. Гравий с трассы собрал весь передок, мелкие царапины на плёнке затянулись сами за тёплый вечер. Кузов как новый».</blockquote>
+              <figcaption class="quote-foot">
+                <span class="q-ava">Д</span>
+                <span><b>Дмитрий</b><small>Porsche 911</small></span>
+                <span class="q-tag">Оклейка PPF</span>
+                <span class="q-stars" aria-label="Оценка 5 из 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></span>
+              </figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote>«Единственное “но” — запись на две недели вперёд. Но результат того стоит: машина выглядит лучше, чем в день покупки. Взял Ultimate и уже записал сюда жену на химчистку».</blockquote>
+              <figcaption class="quote-foot">
+                <span class="q-ava">И</span>
+                <span><b>Игорь</b><small>Audi RS6</small></span>
+                <span class="q-tag">Пакет Ultimate</span>
+                <span class="q-stars" aria-label="Оценка 4 из 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic off"><use href="#i-star"/></svg></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="q-ctrl">
+          <button class="q-arrow" id="qPrev" aria-label="Предыдущий отзыв"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+          <div class="q-dots" id="quoteDots"></div>
+          <button class="q-arrow" id="qNext" aria-label="Следующий отзыв"><svg class="ic"><use href="#i-chev"/></svg></button>
+        </div>
+      </div>
+      <p class="demo-note reveal">Отзывы вымышлены — сайт демонстрирует дизайн и разработку, а не реальную студию.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Полезно знать</span>
+        <h2>Частые вопросы.</h2>
+        <p class="lead">Главное, что стоит знать перед визитом в студию.</p>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Сколько времени занимает детейлинг?</button>
+          <div class="faq-a"><div><p>Зависит от состояния автомобиля и выбранных услуг: химчистка салона — 6–10 часов, полировка — 1–2 дня, керамика — 2–3 дня с учётом полимеризации. Точные сроки называем после осмотра и фиксируем в договоре.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Нужно ли готовить автомобиль перед визитом?</button>
+          <div class="faq-a"><div><p>Специальная подготовка не требуется — мойка и деконтаминация входят в процесс. Перед химчисткой стоит убрать личные вещи из салона и багажника: детское кресло, документы, мелочи из карманов дверей.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">От чего зависит стоимость услуги?</button>
+          <div class="faq-a"><div><p>От класса и размера автомобиля, состояния поверхностей, материалов и объёма работ. Цены на странице — демонстрационные «от». Реальная смета составляется после бесплатного осмотра и не меняется в процессе.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Чем керамика отличается от воска?</button>
+          <div class="faq-a"><div><p>Воск держится 4–6 недель и даёт лишь визуальный блеск. Керамика образует твёрдый слой 9H на 12–24 месяца: защищает от реагентов и лёгких царапин, даёт стойкий гидрофоб — грязь цепляется меньше, мойки нужны реже.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Даёте ли вы гарантию на работы?</button>
+          <div class="faq-a"><div><p>Да, гарантия фиксируется в договоре: до 24 месяцев на защитные покрытия. Выдаём памятку по уходу и приглашаем на бесплатное ежегодное обслуживание покрытия — так оно служит весь заявленный срок.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Как записаться?</button>
+          <div class="faq-a"><div><p>Нажмите «Записаться» — откроется форма с выбором услуги. Обратите внимание: это портфолио-проект, форма демонстрационная — заявки никуда не отправляются и не сохраняются.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="section" id="contacts" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-cta reveal">
+          <span class="eyebrow">Контакты · Внимание начинается с диалога</span>
+          <h2>Ваш автомобиль заслуживает <span class="grad-text">внимания к деталям.</span></h2>
+          <p class="lead">Расскажите о задаче — подберём уход и зафиксируем точную стоимость после бесплатного осмотра.</p>
+          <button class="btn btn-acc" data-service=""><span class="btn-label">Обсудить задачу</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="hero-note">Перезваниваем в течение 15 минут в рабочее время</p>
+        </div>
+        <div class="contact-card reveal" style="--d:.1s">
+          <div class="c-row"><span class="c-ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><small>Адрес студии</small><b>Москва, Пресненская наб., 12</b><br><a class="linklike" href="https://yandex.ru/maps/?text=Москва%2C%20Пресненская%20набережная%2C%2012" target="_blank" rel="noopener">Построить маршрут ↗</a></div></div>
+          <div class="c-row"><span class="c-ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><small>Режим работы</small><b>Ежедневно · 10:00 — 21:00</b></div></div>
+          <div class="c-row"><span class="c-ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div><small>Телефон</small><b><a href="tel:+74951203456">+7 (495) 120-34-56</a></b></div></div>
+          <div class="c-row"><span class="c-ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div><small>Почта</small><b><a href="mailto:hello@detailform.ru">hello@detailform.ru</a></b></div></div>
+          <div class="socials">
+            <a class="soc" href="#contacts" aria-label="Telegram (демо-ссылка)">Telegram<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="soc" href="#contacts" aria-label="WhatsApp (демо-ссылка)">WhatsApp<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="soc" href="#contacts" aria-label="VK (демо-ссылка)">VK<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ФУТЕР -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12151b"/><path d="M16 5l9 11-9 11-9-11z" fill="#f6b73c"/></svg>DETAIL<b>FORM</b></a>
+        <p>Чистая форма. Безупречные детали. Демонстрационный проект студии автомобильной эстетики.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#packages">Пакеты</a></li>
+          <li><a href="#works">Работы</a></li>
+          <li><a href="#process">Процесс</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><button class="linklike" data-service="polish">Полировка кузова</button></li>
+          <li><button class="linklike" data-service="dryclean">Химчистка салона</button></li>
+          <li><button class="linklike" data-service="ceramic">Керамика 9H</button></li>
+          <li><button class="linklike" data-service="ppf">Антигравийная плёнка</button></li>
+          <li><button class="linklike" data-service="lights">Свет и стёкла</button></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+74951203456">+7 (495) 120-34-56</a></li>
+          <li><a href="mailto:hello@detailform.ru">hello@detailform.ru</a></li>
+          <li><a href="#contacts">Пресненская наб., 12</a></li>
+          <li><a href="#contacts">10:00 — 21:00, ежедневно</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> DETAIL FORM · Сделано с вниманием к деталям</span>
+      <span class="demo-badge"><i></i>Демо-проект: названия, цены и отзывы вымышлены, данные форм не отправляются</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ПЛАВАЮЩИЕ ЭЛЕМЕНТЫ -->
+<button id="toTop" aria-label="Наверх"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<div class="mbar" id="mbar">
+  <a class="mbar-tel" href="tel:+74951203456" aria-label="Позвонить"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+  <button class="btn btn-acc" data-service=""><span class="btn-label">Записаться на осмотр</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</div>
+
+<!-- МОДАЛКА: ФОРМА -->
+<div class="modal" id="formModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="fmTitle">
+  <div class="modal-card">
+    <button class="modal-x" data-close aria-label="Закрыть форму"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div id="formView">
+      <h3 id="fmTitle">Запись на осмотр</h3>
+      <p class="modal-sub">Оставьте контакты — перезвоним в течение 15 минут в рабочее время и подберём удобное окно.</p>
+      <form id="leadForm" novalidate>
+        <div class="field">
+          <label for="fName">Имя <em>*</em></label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="fPhone">Телефон <em>*</em></label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="fService">Интересующая услуга</label>
+          <select id="fService" name="service">
+            <option value="unknown">Пока не определился</option>
+            <optgroup label="Услуги">
+              <option value="polish">Полировка кузова — от 9 000 ₽</option>
+              <option value="dryclean">Химчистка салона — от 7 000 ₽</option>
+              <option value="ceramic">Керамическое покрытие — от 12 000 ₽</option>
+              <option value="ppf">Антигравийная плёнка — от 45 000 ₽</option>
+              <option value="engine">Подкапотное пространство — от 4 000 ₽</option>
+              <option value="lights">Свет и стёкла — от 3 500 ₽</option>
+            </optgroup>
+            <optgroup label="Пакеты">
+              <option value="pkg-essential">Пакет Essential — 14 900 ₽</option>
+              <option value="pkg-signature">Пакет Signature — 29 900 ₽</option>
+              <option value="pkg-ultimate">Пакет Ultimate — 59 900 ₽</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fComment">Комментарий</label>
+          <textarea id="fComment" name="comment" rows="2" placeholder="Марка авто, пожелания, удобное время…"></textarea>
+        </div>
+        <div class="field field-check">
+          <input id="fAgree" type="checkbox">
+          <div>
+            <label for="fAgree">Согласен на обработку персональных данных <em style="color:var(--acc);font-style:normal">*</em></label>
+            <span class="err" aria-live="polite"></span>
+          </div>
+        </div>
+        <button class="btn btn-acc" id="fSubmit" type="submit"><span class="btn-label">Отправить заявку</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="form-note">Демо-форма: данные не отправляются и не сохраняются.</p>
+      </form>
+    </div>
+    <div id="okView" class="ok-view" hidden>
+      <svg class="ok-check" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="39"/><path d="M27 43l11 11 20-22"/></svg>
+      <h3 id="okTitle" tabindex="-1">Форма работает!</h3>
+      <p class="modal-sub" style="margin-bottom:0">В боевой версии заявка уже ушла бы менеджеру. Здесь — демо: данные никуда не отправляются.</p>
+      <div class="ok-meta"><span>Заявка <b id="okNum">DF-0000</b></span><span id="okService">Услуга</span></div>
+      <button class="btn btn-ghost" id="okAgain" type="button"><span class="btn-label">Заполнить ещё раз</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ЛАЙТБОКС -->
+<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbTitle">
+  <div class="modal-card lb-card">
+    <button class="modal-x" id="lbClose" data-close aria-label="Закрыть галерею"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-foot">
+      <div><b id="lbTitle">Работа</b><small id="lbDesc">Описание</small></div>
+      <span class="work-tag" id="lbTag">Кузов</span>
+      <span class="lb-count" id="lbCount">01 / 06</span>
+      <div class="lb-nav">
+        <button class="q-arrow" id="lbPrev" aria-label="Предыдущая работа"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+        <button class="q-arrow" id="lbNext" aria-label="Следующая работа"><svg class="ic"><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Шапка, прогресс, плавающие кнопки */
+const header = $('#header'), progress = $('#progress'), toTop = $('#toTop'), mbar = $('#mbar');
+let tick = false;
+const onScroll = () => {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  header.classList.toggle('scrolled', y > 10);
+  progress.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+  toTop.classList.toggle('show', y > 700);
+  mbar.classList.toggle('show', y > 620);
+  tick = false;
+};
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
+
+/* Мобильное меню */
+const menuBtn = $('#menuBtn'), nav = $('#nav');
+const closeMenu = () => { nav.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+menuBtn.addEventListener('click', () => {
+  const o = nav.classList.toggle('open');
+  menuBtn.classList.toggle('open', o);
+  menuBtn.setAttribute('aria-expanded', o);
+});
+$$('#nav a').forEach(a => a.addEventListener('click', closeMenu));
+addEventListener('resize', () => { if (innerWidth > 860) closeMenu(); });
+
+/* Scroll-spy */
+const links = $$('#nav a[href^="#"]');
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  links.forEach(a => {
+    const on = a.getAttribute('href') === '#' + en.target.id;
+    a.classList.toggle('active', on);
+    on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  });
+}), { rootMargin: '-40% 0px -55% 0px' });
+$$('main section[id]').forEach(s => spy.observe(s));
+
+/* Появление при скролле */
+const rio = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+}), { threshold: .12 });
+$$('.reveal').forEach(el => rio.observe(el));
+
+/* Счётчики */
+const fmt = (v, d) => d ? v.toFixed(d).replace('.', ',') : Math.round(v).toLocaleString('ru-RU');
+const cio = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  cio.unobserve(en.target);
+  $$('[data-count]', en.target).forEach(el => {
+    const t = parseFloat(el.dataset.count), d = +(el.dataset.decimals || 0), s = el.dataset.suffix || '';
+    if (RM) { el.textContent = fmt(t, d) + s; return; }
+    const st = performance.now(), dur = 1500;
+    const step = n => {
+      const p = Math.min(1, (n - st) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(t * e, d) + s;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}), { threshold: .4 });
+cio.observe($('#stats'));
+
+/* До / После */
+const ba = $('#ba'), baRange = $('#baRange');
+const setPos = v => { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--pos', v + '%'); baRange.value = Math.round(v); };
+baRange.addEventListener('input', () => setPos(+baRange.value));
+let drag = false;
+const upd = e => { const r = ba.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); };
+ba.addEventListener('pointerdown', e => { drag = true; ba.setPointerCapture(e.pointerId); upd(e); e.preventDefault(); });
+ba.addEventListener('pointermove', e => { if (drag) upd(e); });
+['pointerup', 'pointercancel'].forEach(t => ba.addEventListener(t, () => drag = false));
+
+/* Менеджер модалок */
+let dlg = null, lastFocus = null;
+const focusables = el => $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', el).filter(n => n.offsetParent !== null);
+function openDialog(d, f) {
+  if (dlg) closeDialog(true);
+  lastFocus = document.activeElement;
+  document.documentElement.style.setProperty('--sbw', (innerWidth - document.documentElement.clientWidth) + 'px');
+  document.body.classList.add('lock');
+  d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); dlg = d;
+  (f || focusables(d)[0] || d).focus({ preventScroll: true });
+}
+function closeDialog(silent) {
+  if (!dlg) return;
+  dlg.classList.remove('open'); dlg.setAttribute('aria-hidden', 'true'); dlg = null;
+  document.body.classList.remove('lock');
+  if (!silent && lastFocus) lastFocus.focus({ preventScroll: true });
+}
+$$('.modal').forEach(m => m.addEventListener('pointerdown', e => { if (e.target === m) closeDialog(); }));
+$$('[data-close]').forEach(b => b.addEventListener('click', () => closeDialog()));
+
+/* Лайтбокс */
+const lightbox = $('#lightbox'), works = $$('.work'), stage = $('#lbStage');
+let wi = 0;
+function renderWork() {
+  const w = works[wi];
+  stage.innerHTML = '';
+  stage.appendChild(w.querySelector('svg').cloneNode(true));
+  $('#lbTitle').textContent = w.dataset.title;
+  $('#lbTag').textContent = w.dataset.tag;
+  $('#lbDesc').textContent = w.dataset.desc;
+  $('#lbCount').textContent = String(wi + 1).padStart(2, '0') + ' / ' + String(works.length).padStart(2, '0');
+}
+const stepWork = d => { wi = (wi + d + works.length) % works.length; renderWork(); };
+works.forEach((w, i) => w.addEventListener('click', () => { wi = i; renderWork(); openDialog(lightbox, $('#lbClose')); }));
+$('#lbPrev').addEventListener('click', () => stepWork(-1));
+$('#lbNext').addEventListener('click', () => stepWork(1));
+
+/* Клавиатура */
+document.addEventListener('keydown', e => {
+  if (dlg) {
+    if (e.key === 'Escape') closeDialog();
+    else if (e.key === 'Tab') {
+      const f = focusables(dlg); if (!f.length) return;
+      const a = f[0], b = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+      else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
+    } else if (dlg === lightbox) {
+      if (e.key === 'ArrowRight') stepWork(1);
+      if (e.key === 'ArrowLeft') stepWork(-1);
+    }
+  } else if (e.key === 'Escape') closeMenu();
+});
+
+/* Форма */
+const formModal = $('#formModal'), form = $('#leadForm'),
+      nameI = $('#fName'), phoneI = $('#fPhone'), selI = $('#fService'), agreeI = $('#fAgree'),
+      submitBtn = $('#fSubmit'), formView = $('#formView'), okView = $('#okView');
+const setErr = (i, m) => {
+  const f = i.closest('.field');
+  f.classList.toggle('invalid', !!m);
+  const e = $('.err', f); if (e) e.textContent = m || '';
+  i.setAttribute('aria-invalid', m ? 'true' : 'false');
+};
+function resetFormView() {
+  form.reset();
+  $$('.field.invalid', form).forEach(f => f.classList.remove('invalid'));
+  $$('.err', form).forEach(e => e.textContent = '');
+  formView.hidden = false; okView.hidden = true;
+  submitBtn.disabled = false; submitBtn.classList.remove('loading');
+}
+function openForm(service) {
+  resetFormView();
+  if (service) selI.value = service;
+  openDialog(formModal, nameI);
+}
+$$('[data-service]').forEach(b => b.addEventListener('click', () => openForm(b.dataset.service || null)));
+
+/* Маска телефона */
+phoneI.addEventListener('focus', () => { if (!phoneI.value) phoneI.value = '+7 ('; });
+phoneI.addEventListener('blur',  () => { if (phoneI.value === '+7 (') phoneI.value = ''; });
+phoneI.addEventListener('input', e => {
+  let raw = phoneI.value, d = raw.replace(/\D/g, '');
+  if (e.inputType && e.inputType.includes('delete') && /\D$/.test(raw)) d = d.slice(0, -1);
+  if (!d) { phoneI.value = ''; return; }
+  if (d[0] === '8') d = '7' + d.slice(1);
+  if (d[0] !== '7') d = '7' + d;
+  d = d.slice(0, 11);
+  const a = d.slice(1);
+  let o = '+7';
+  if (a.length)     o += ' (' + a.slice(0, 3);
+  if (a.length >= 3) o += ')';
+  if (a.length > 3)  o += ' ' + a.slice(3, 6);
+  if (a.length > 6)  o += '-' + a.slice(6, 8);
+  if (a.length > 8)  o += '-' + a.slice(8, 10);
+  phoneI.value = o;
+});
+[nameI, phoneI].forEach(i => i.addEventListener('input', () => { if (i.closest('.field').classList.contains('invalid')) setErr(i, ''); }));
+agreeI.addEventListener('change', () => setErr(agreeI, ''));
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = [];
+  if (nameI.value.trim().length < 2) { setErr(nameI, 'Укажите имя — минимум 2 символа'); bad.push(nameI); }
+  if (phoneI.value.replace(/\D/g, '').length !== 11) { setErr(phoneI, 'Введите номер полностью: +7 (XXX) XXX-XX-XX'); bad.push(phoneI); }
+  if (!agreeI.checked) { setErr(agreeI, 'Отметьте согласие на обработку данных'); bad.push(agreeI); }
+  if (bad.length) { bad[0].focus(); return; }
+  submitBtn.disabled = true; submitBtn.classList.add('loading');
+  setTimeout(() => {
+    submitBtn.classList.remove('loading');
+    $('#okService').textContent = selI.options[selI.selectedIndex].text;
+    $('#okNum').textContent = 'DF-' + Math.floor(1000 + Math.random() * 9000);
+    formView.hidden = true; okView.hidden = false;
+    $('#okTitle').focus();
+  }, 900);
+});
+$('#okAgain').addEventListener('click', () => { resetFormView(); nameI.focus(); });
+
+/* Карусель отзывов */
+const track = $('#quotesTrack'), quotes = $$('.quote'), dots = $('#quoteDots');
+let qi = 0, timer = null;
+quotes.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'qdot'; d.setAttribute('aria-label', 'Отзыв ' + (i + 1));
+  d.addEventListener('click', () => { go(i); auto(); });
+  dots.appendChild(d);
+});
+const qdots = $$('.qdot', dots);
+function go(i) {
+  qi = (i + quotes.length) % quotes.length;
+  track.style.transform = 'translateX(-' + qi * 100 + '%)';
+  qdots.forEach((d, k) => d.classList.toggle('active', k === qi));
+  quotes.forEach((q, k) => q.setAttribute('aria-hidden', k === qi ? 'false' : 'true'));
+}
+function auto() { if (RM) return; clearInterval(timer); timer = setInterval(() => go(qi + 1), 6500); }
+$('#qPrev').addEventListener('click', () => { go(qi - 1); auto(); });
+$('#qNext').addEventListener('click', () => { go(qi + 1); auto(); });
+const qbox = $('#quotes');
+qbox.addEventListener('mouseenter', () => clearInterval(timer));
+qbox.addEventListener('mouseleave', auto);
+qbox.addEventListener('focusin',  () => clearInterval(timer));
+qbox.addEventListener('focusout', auto);
+let sx = null;
+track.addEventListener('pointerdown', e => { sx = e.clientX; });
+track.addEventListener('pointerup', e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx;
+  if (Math.abs(dx) > 45) go(qi + (dx < 0 ? 1 : -1));
+  sx = null; auto();
+});
+go(0); auto();
+
+/* FAQ-аккордеон */
+$$('.faq-item').forEach(item => {
+  const btn = $('.faq-q', item);
+  btn.addEventListener('click', () => {
+    const was = item.classList.contains('open');
+    $$('.faq-item.open').forEach(o => { o.classList.remove('open'); $('.faq-q', o).setAttribute('aria-expanded', 'false'); });
+    if (!was) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  });
+});
+
+$('#year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
